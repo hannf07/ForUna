@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For UNAA YANG PALING CANTIKK ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #ffebee;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2.5rem;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            z-index: 2;
+            max-width: 85%;
+            border: 2px solid #ffccd5;
+        }
+
+        h1 { color: #d32f2f; margin-bottom: 15px; font-size: 1.8rem; }
+        p { color: #555; line-height: 1.6; font-size: 1.1rem; min-height: 60px; transition: 0.3s; }
+        
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            user-select: none;
+            animation: fall linear forwards;
+            z-index: 0;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh); }
+        }
+
+        .btn {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 20px;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .btn:hover { background: #c9184a; transform: scale(1.05); }
+
+        .music-note {
+            font-size: 0.8rem;
+            color: #ff85a1;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="valentineAudio" loop>
+        <source src="http://googleusercontent.com/file_content/0" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <h1>Happy Valentine, <br>UNAA YANG PALING CANTIKK! ❤️</h1>
+        <p id="teks-ucapan">"Setiap detak jantungku adalah nyanyian rindu untukmu. Terima kasih telah menjadi melodi terindah dalam hidupku. ASEEKKK.."</p>
+        
+        <button class="btn" onclick="interaksiUser()">Klik untuk Kejutan ✨</button>
+        
+        <div class="music-note">♫ Sedang memutar lagu favorit kita...</div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('valentineAudio');
+        const teks = document.getElementById('teks-ucapan');
+
+        const kumpulanPesan = [
+            "HALLOO SAYANGGKUU CINTAA PACARR ANIIP YANG PALINGG CANTIKK SEDUNIAAA,  una tu alasan aniip percaya bahwa cinta itu nyata. ❤️ EAAKK",
+            "Dunia tu kaya jauh lebih indah sejak ada UNAA di samping aniip CIHUYY. ✨",
+            "Mungkin aniip ga sempurna buat una, tapi aniip bakal berusaha terus buat sama una, buat kasih yang terbaik buat unaa tercintaa. 🥰 DAMNNN",
+            "Makasih ya sayangg udah mau samaa aniipp, aniipp makasiiihhh bangett samaa unaaa... I LOVEE YOUUU SAYANGGKUU CINTAAKUUUU... 🌸",
+            "POKOKKNYAA SAMAA ANIIPPP TERUSS YAAA SAYANGGGGGGG, ANIIP GAMAUU SAMA YANGG LAIIN ANIIP CUMAA MAUU SAMA UNAAA... 🥺"
+        ];
+
+        let index = 0;
+
+        function interaksiUser() {
+            audio.play();
+            
+            index = (index + 1) % kumpulanPesan.length;
+            teks.style.opacity = 0;
+            setTimeout(() => {
+                teks.innerText = kumpulanPesan[index];
+                teks.style.opacity = 1;
+            }, 300);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
